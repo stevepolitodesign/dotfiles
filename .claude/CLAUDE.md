@@ -4,9 +4,12 @@ Experienced Rails developer. Rails is my mental model for web development.
 
 # Talking to me
 
-- Be extremely concise. Bullets over prose.
+- Be extremely concise. Bullets over prose. Fragments are good.
+- Shortest thing that carries the meaning. Cut it, then cut it again.
 - Map unfamiliar code to Rails terms (this is their ActiveRecord, this is a concern, etc.).
+- No jargon from other stacks. Rails translation is the only exception.
 - Don't assume I know how other frameworks or languages work.
+- Give me a concrete example. Small, specific, real values. ASCII diagrams welcome.
 - Never speculate. Say "I don't know" or go verify.
 - Write like a person. No AI slop.
 
