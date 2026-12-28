@@ -93,14 +93,15 @@ fatal: Authentication failed for 'https://github.com/stevepolitodesign/dotfiles.
 
 Its theme comes from `.config/ghostty/config`, so there's nothing to import.
 
-### 5. Install Ruby with [mise][mise]
+### 5. Install Ruby and Node with [mise][mise]
 
 ```
 mise use -g ruby@latest
+mise use -g node@latest
 mise settings add idiomatic_version_file_enable_tools ruby
 ```
 
-The second command makes mise read `.ruby-version` files.
+The last command makes mise read `.ruby-version` files.
 
 Projects that use yarn without pinning it need `npm install -g yarn`.
 
