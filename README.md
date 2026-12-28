@@ -1,80 +1,29 @@
 # Steve Polito's dotfiles
 
-## Prerequisites
+Terminal: Ghostty. Editor: LazyVim.
 
-### System related
+## Setup
 
-1. Install Xcode Command Line Tools
+### 1. Install Xcode Command Line Tools, then [Homebrew][homebrew]
 
-    ```
-    xcode-select --install
-    ```
+```
+xcode-select --install
+```
 
-2. Install [Homebrew][homebrew] and dependencies
+Wait for that to finish, then:
 
-    ```
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
 
-    brew install openssl@3 libyaml gmp rust gh mise fzf bat ripgrep the_silver_searcher perl
-    ```
+### 2. Install the dependencies
 
-3. Install Ruby and Node globally with Mise
+```
+brew install neovim ripgrep gh git-crypt mise
+brew install --cask ghostty
+```
 
-    ```
-    mise use -g node@latest
-    mise use -g ruby@latest
-    ```
-
-4. Install [yarn][yarn]
-
-    ```
-    npm install -g corepack
-    ```
-
-5. Install [ruby-lsp][ruby-lsp]
-
-    ```
-    gem install ruby-lsp
-    ```
-6. Install [tmux][tmux]
-
-    ```
-    brew install tmux
-    ```
-
-7. Install [git-delta][delta]
-
-   ```
-   brew install git-delta
-   ```
-
-### Vim related
-
--   https://github.com/junegunn/vim-plug?tab=readme-ov-file#installation
--   https://formulae.brew.sh/formula/the_silver_searcher
--   https://formulae.brew.sh/formula/fzf#default
--   https://github.com/neoclide/coc.nvim
-
-Within Vim, run the following:
-
-1. `:PlugInstall` to install plugins.
-2. `:CocInstall` to install language servers.
-
-### Terminal related
-
--   https://starship.rs
--   https://draculatheme.com/iterm
--   https://formulae.brew.sh/cask/font-hack-nerd-font#default
-
-In order to copy from the terminal during a Vim session, hold `Option` while
-clicking and dragging to select text. This bypasses Vim's mouse reporting and
-lets iTerm2 handle the selection directly.
-
-### Modifiers
-
-Map <kbd>CAPS</kbd> to <kbd>ESC</kbd>
-
-## Installation
+### 3. Check out the dotfiles
 
 The following is extracted from [this article][].
 
@@ -119,10 +68,10 @@ From now on you can now type `config` commands to add and update your dotfiles:
 
 ```
 config status
-config add .vimrc
-config commit -m "Add vimrc"
-config add .bashrc
-config commit -m "Add bashrc"
+config add .zshrc
+config commit -m "Update zshrc"
+config add .gitconfig
+config commit -m "Update gitconfig"
 config push
 ```
 
@@ -140,12 +89,36 @@ fatal: Authentication failed for 'https://github.com/stevepolitodesign/dotfiles.
 2. When prompted for credentials, enter your username and token.
 3. You'll likely need to [add the SSH key to the ssh-agent][ssh-agent]
 
+### 4. Use [Ghostty][ghostty] as the terminal
+
+Its theme comes from `.config/ghostty/config`, so there's nothing to import.
+
+### 5. Install Ruby and Node with [mise][mise]
+
+```
+mise use -g ruby@latest
+mise use -g node@latest
+mise settings add idiomatic_version_file_enable_tools ruby
+```
+
+The last command makes mise read `.ruby-version` files.
+
+Projects that use yarn without pinning it need `npm install -g yarn`.
+
+### 6. Install [LazyVim][lazyvim]
+
+```
+git clone https://github.com/LazyVim/starter ~/.config/nvim
+rm -rf ~/.config/nvim/.git
+```
+
+### 7. Map <kbd>CAPS</kbd> to <kbd>ESC</kbd>
+
 [this article]: https://www.atlassian.com/git/tutorials/dotfiles
 [bare repository]: https://git-scm.com/book/en/v2/Git-on-the-Server-Getting-Git-on-a-Server.html#_getting_git_on_a_server
 [homebrew]: https://brew.sh
 [token]: https://github.com/settings/tokens
-[yarn]: https://yarnpkg.com/getting-started/install
 [ssh-agent]: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent#adding-your-ssh-key-to-the-ssh-agent
-[ruby-lsp]: https://rubygems.org/gems/ruby-lsp
-[tmux]: https://github.com/tmux/tmux/wiki
-[delta]: https://github.com/dandavison/delta
+[ghostty]: https://ghostty.org
+[mise]: https://mise.jdx.dev
+[lazyvim]: https://www.lazyvim.org/installation
