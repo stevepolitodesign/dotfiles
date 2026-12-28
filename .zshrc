@@ -7,6 +7,11 @@ alias config='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 # zsh can switch to vi keys when EDITOR contains "vi"
 bindkey -e
 
+# Delete, Home and End
+bindkey "^[[3~" delete-char
+bindkey "^[[H" beginning-of-line
+bindkey "^[[F" end-of-line
+
 g() {
   if [[ $# -gt 0 ]]; then
     git "$@"
