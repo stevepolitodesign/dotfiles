@@ -1,9 +1,0 @@
-{
-  "languageserver": {
-    "ruby-lsp": {
-      "command": "mise",
-      "args": ["x", "--", "ruby-lsp"],
-      "filetypes": ["ruby"]
-    }
-  }
-}
