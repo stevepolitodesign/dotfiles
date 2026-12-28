@@ -8,6 +8,11 @@ Terminal: Ghostty. Editor: LazyVim.
 
 ```
 xcode-select --install
+```
+
+Wait for that to finish, then:
+
+```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
